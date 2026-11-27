@@ -43,6 +43,13 @@
     .znojmo-photo-grid .project-photo img{width:100%;height:310px;object-fit:contain;background:#eef1f3}
     .znojmo-photo-grid .project-photo figcaption{min-height:0;font-weight:600}
     .photo-lightbox.brand-baked .lightbox-brand{display:none}
+    .portfolio-project-tabs{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}
+    .dvouletky-photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:640px;margin:0 auto}
+    .dvouletky-photo-frame{position:relative;display:block;cursor:zoom-in}
+    .dvouletky-photo-grid .project-photo img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:#eef1f3}
+    .dvouletky-photo-frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:url('assets/realizace/dvouletky/znacka.png') center / 110px auto no-repeat}
+    .dvouletky-photo-grid .project-photo figcaption{min-height:0;font-weight:600}
+    @media(max-width:640px){.dvouletky-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dvouletky-photo-frame::after{background-size:min(75px,70%) auto}.portfolio-project-tabs{grid-template-columns:1fr}}
     @media (max-width:1100px){
       .grid-seven{grid-template-columns:repeat(4,minmax(0,1fr))}
       .grid-four{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -72,6 +79,15 @@
       .znojmo-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
       .znojmo-photo-grid .project-photo img{height:250px}
     }
+
+    /* Znojmo – separate second stage, two complete uncropped photographs. */
+    .znojmo-stage + .znojmo-stage{margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+    .znojmo-stage-grid-two{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;align-items:flex-start}
+    .znojmo-stage-grid-two .project-photo{flex:0 0 calc((100% - 48px)/5)}
+    .znojmo-stage-grid-two .project-photo img{width:100%;height:310px;object-fit:contain;background:#eef1f3}
+    .znojmo-stage-grid-two .project-photo figcaption{min-height:0;font-weight:600;overflow-wrap:anywhere}
+    @media(max-width:900px){.znojmo-stage-grid-two .project-photo{flex-basis:calc((100% - 24px)/3)}.znojmo-stage-grid-two .project-photo img{height:400px}}
+    @media(max-width:640px){.znojmo-stage-grid-two{gap:10px}.znojmo-stage-grid-two .project-photo{flex-basis:calc((100% - 10px)/2)}.znojmo-stage-grid-two .project-photo img{height:250px}.znojmo-stage + .znojmo-stage{margin-top:22px;padding-top:18px}}
   </style>
 </head>
 <body>
@@ -83,11 +99,11 @@
   <nav id="main-nav" class="main-nav" aria-label="Hlavní navigace"><a href="index.html">Domů</a><a href="o-spolecnosti.html">O společnosti</a><a href="realizace.html" aria-current="page">Realizace</a><a href="kontakty.html">Kontakty</a></nav>
 </div></header>
 <main id="content">
-<section class="portfolio-hero"><div class="container portfolio-hero-grid"><div class="portfolio-hero-copy"><span class="eyebrow">Naše realizace</span><h1>Vybrané projekty a ukázky naší práce</h1><p>Ukázky dokončených a průběžných prací – od elektroinstalací a rozvaděčů po kompletní rekonstrukce.</p><div class="portfolio-project-tabs" role="tablist" aria-label="Výběr projektu"><button class="portfolio-project-tab" type="button" role="tab" aria-selected="false" aria-controls="project-praha" data-project-tab="praha"><small>PRAHA 10</small><strong>Radošovická</strong><span>01.01.2026 – 31.07.2026</span></button><button class="portfolio-project-tab active" type="button" role="tab" aria-selected="true" aria-controls="project-znojmo" data-project-tab="znojmo"><small>ZNOJMO</small><strong>Mariánské náměstí</strong><span>Práce probíhají</span></button></div></div><div class="portfolio-blueprint" aria-hidden="true"><img src="assets/blueprint-building.svg" alt=""><ul><li>KOMPLETNÍ ŘEŠENÍ</li><li>KVALITA</li><li>ZKUŠENOSTI</li><li>SPOLEHLIVOST</li></ul><b>OD NÁVRHU K REALIZACI</b></div></div></section>
+<section class="portfolio-hero"><div class="container portfolio-hero-grid"><div class="portfolio-hero-copy"><span class="eyebrow">Naše realizace</span><h1>Vybrané projekty a ukázky naší práce</h1><p>Ukázky dokončených a průběžných prací – od elektroinstalací a rozvaděčů po kompletní rekonstrukce.</p><div class="portfolio-project-tabs" role="tablist" aria-label="Výběr projektu"><button class="portfolio-project-tab active" type="button" role="tab" aria-selected="true" aria-controls="project-praha" data-project-tab="praha"><small>PRAHA 10</small><strong>Radošovická</strong><span>01.01.2026 – 31.07.2026</span></button><button class="portfolio-project-tab" type="button" role="tab" aria-selected="false" aria-controls="project-dvouletky" data-project-tab="dvouletky"><small>PRAHA 10 · FASÁDY</small><strong>Dvouletky</strong><span>09/2026 – 12/2026</span></button><button class="portfolio-project-tab" type="button" role="tab" aria-selected="false" aria-controls="project-znojmo" data-project-tab="znojmo"><small>ZNOJMO</small><strong>Mariánské náměstí</strong><span>Práce probíhají</span></button></div></div><div class="portfolio-blueprint" aria-hidden="true"><img src="assets/blueprint-building.svg" alt=""><ul><li>KOMPLETNÍ ŘEŠENÍ</li><li>KVALITA</li><li>ZKUŠENOSTI</li><li>SPOLEHLIVOST</li></ul><b>OD NÁVRHU K REALIZACI</b></div></div></section>
 
 <section class="realizace-body">
   <div class="container">
-    <section class="project-panel" id="project-praha" data-project-panel="praha" role="tabpanel" hidden>
+    <section class="project-panel" id="project-praha" data-project-panel="praha" role="tabpanel">
     <div class="project-intro-clean">
       <div>
         <span class="eyebrow dark">Praha 10 · Radošovická</span>
@@ -158,7 +174,21 @@
     </div>
     </section>
 
-    <section class="project-panel" id="project-znojmo" data-project-panel="znojmo" role="tabpanel">
+    <section class="project-panel" id="project-dvouletky" data-project-panel="dvouletky" role="tabpanel" hidden>
+      <div class="project-intro-clean">
+        <div><span class="eyebrow dark">Praha 10 · Dvouletky · Solidarita</span><h2>Fasády a dokončovací stavební práce</h2></div>
+        <p>Dokončení částečně provedené rekonstrukce řadového rodinného domu na adrese Dvouletky 2878/459, 100 00 Praha 10. Práce zahrnují postupné dokončování tří podlaží od horního nadzemního podlaží v koordinaci s instalatérskými a elektromontážními pracemi a provedení fasády na vnější stěně domu.<br><br><strong>Termín realizace:</strong> 09/2026 – 12/2026 (předpokládané dokončení).</p>
+      </div>
+      <section class="work-block">
+        <div class="work-block-head"><span>01</span><div><h3>Fasádnické práce</h3><p>Výchozí stav fasády před provedením strukturované úpravy a následný průběh realizace nové fasády s vlnitým reliéfem.</p></div></div>
+        <div class="dvouletky-photo-grid" aria-label="Fotodokumentace fasády v ulici Dvouletky">
+          <figure class="project-photo"><div class="dvouletky-photo-frame"><img src="assets/realizace/dvouletky/01-fasada-pred-strukturovanou-upravou-preview.webp" data-full="assets/realizace/dvouletky/01-fasada-pred-strukturovanou-upravou.webp" data-brand-baked="true" alt="Fasáda před provedením strukturované úpravy – dva pohledy" loading="eager" decoding="async"></div><figcaption>Fasáda před provedením strukturované úpravy – dva pohledy</figcaption></figure>
+          <figure class="project-photo"><div class="dvouletky-photo-frame"><img src="assets/realizace/dvouletky/02-strukturovana-fasada-prubeh-preview.webp" data-full="assets/realizace/dvouletky/02-strukturovana-fasada-prubeh.webp" data-brand-baked="true" alt="Průběh realizace – nová fasáda s vlnitým reliéfem" loading="eager" decoding="async"></div><figcaption>Průběh realizace – nová fasáda s vlnitým reliéfem</figcaption></figure>
+        </div>
+      </section>
+    </section>
+
+    <section class="project-panel" id="project-znojmo" data-project-panel="znojmo" role="tabpanel" hidden>
       <div class="project-intro-clean">
         <div>
           <span class="eyebrow dark">Znojmo · Mariánské náměstí</span>
@@ -178,6 +208,16 @@
           <figure class="project-photo"><img src="assets/realizace/znojmo/03-priprava-dispozice.webp" alt="Příprava nové dispozice bytových jednotek" loading="eager" decoding="async" data-brand-baked="true"><figcaption>Příprava nové dispozice bytových jednotek</figcaption></figure>
           <figure class="project-photo"><img src="assets/realizace/znojmo/04-konstrukce-pricek.webp" alt="Kovová konstrukce příček – průběh realizace" loading="lazy" decoding="async" data-brand-baked="true"><figcaption>Kovová konstrukce příček – průběh realizace</figcaption></figure>
           <figure class="project-photo"><img src="assets/realizace/znojmo/05-priprava-sten.webp" alt="Příprava stěn pro další stavební úpravy" loading="lazy" decoding="async" data-brand-baked="true"><figcaption>Příprava stěn pro další stavební úpravy</figcaption></figure>
+        </div>
+      </section>
+      <section class="work-block znojmo-stage">
+        <div class="work-block-head">
+          <span>02</span>
+          <div><h3>Montáž sádrokartonu a příprava vnitřních povrchů</h3><p>Navazující etapa rekonstrukce: opláštění příček a stropů sádrokartonem, úpravy stěn a příprava podlah pro další dokončovací práce.</p></div>
+        </div>
+        <div class="znojmo-stage-grid-two" aria-label="Montáž sádrokartonu a příprava vnitřních povrchů ve Znojmě">
+          <figure class="project-photo"><img src="assets/realizace/znojmo/06-montaz-sadrokartonu.webp" alt="Sádrokartonové příčky a strop – průběh montáže" loading="lazy" decoding="async" data-brand-baked="true"><figcaption>Sádrokartonové příčky a strop – průběh montáže</figcaption></figure>
+          <figure class="project-photo"><img src="assets/realizace/znojmo/07-uprava-sten-a-podlah.webp" alt="Úpravy stěn a příprava podlah – navazující etapa" loading="lazy" decoding="async" data-brand-baked="true"><figcaption>Úpravy stěn a příprava podlah – navazující etapa</figcaption></figure>
         </div>
       </section>
     </section>
