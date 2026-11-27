@@ -1809,3 +1809,86 @@ main,section,.container{min-width:0}
 
 /* Oddělení firemních údajů a zápatí na stránce kontaktů. */
 .contact-page-footer{border-top:1px solid #394047}
+
+
+/* Podpora regionu: tři projekty, responzivní rozložení. */
+.region-plain:has(.support-projects){max-width:none}
+.region-plain > p{max-width:920px}
+.region-plain .support-projects{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:stretch;
+}
+.region-plain .support-project{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  overflow-wrap:anywhere;
+}
+.region-plain .support-project > .support-actions,
+.region-plain .support-project > .support-link{margin-top:auto}
+.region-plain .support-project .support-actions{align-items:flex-start}
+@media (min-width:641px) and (max-width:1049px){
+  .region-plain .support-projects{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .region-plain .support-project:last-child{grid-column:1/-1}
+}
+@media (max-width:640px){
+  .region-plain .support-projects{grid-template-columns:minmax(0,1fr)}
+  .region-plain .support-project:last-child{grid-column:auto}
+}
+
+/* v25: jemné upozornění na novinku a kompaktní portfolio na menších displejích. */
+@keyframes hero-novinka-pulse {
+  0%, 100% { opacity:1; }
+  50% { opacity:.28; }
+}
+.hero-new.hero-new-emphasis .novinka-square {
+  animation:hero-novinka-pulse 2.2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-new.hero-new-emphasis .novinka-square { animation:none; }
+}
+@media (max-width:900px) {
+  .portfolio-hero .portfolio-blueprint { display:none; }
+  .portfolio-hero .portfolio-hero-grid { grid-template-columns:minmax(0,1fr); min-height:0; }
+}
+/* Kontakty: dekorace nesmí zabírat prostor ani zasahovat do textu na užším displeji. */
+@media (max-width:900px) {
+  .contact-hero::after { display:none; }
+  .contact-hero-grid > *, .contact-meta div > * { min-width:0; }
+  .contact-meta a, .contact-band-details a:not(.contact-phone-big),
+  .footer-contact a:not(:first-child) { overflow-wrap:anywhere; }
+}
+
+
+/* v26: two-line announcement, paired calls to action; existing hero composition retained. */
+.hero-new.hero-new-emphasis{
+  max-width:760px;
+  white-space:normal!important;
+  font-size:clamp(1.13rem,1.66vw,1.43rem)!important;
+  line-height:1.35;
+  margin-bottom:15px!important;
+  color:#fff;
+  text-shadow:0 1px 5px rgba(0,0,0,.92),0 0 15px rgba(0,0,0,.62);
+}
+.hero-actions-v26{gap:12px;align-items:center;}
+.hero-about-button{
+  background:#f7f8f9;color:#171a1d;border-color:#f7f8f9;
+  box-shadow:0 5px 16px rgba(0,0,0,.12);
+}
+.hero-about-button:hover,.hero-about-button:focus-visible{background:#e8ebee;border-color:#e8ebee;}
+@media (min-width:981px) and (max-width:1180px){
+ .hero-new.hero-new-emphasis{font-size:clamp(1.05rem,1.65vw,1.21rem)!important;}
+}
+@media (max-width:980px){
+ .hero-new.hero-new-emphasis{font-size:1.12rem!important;}
+ .hero-news-break{display:none;}
+}
+@media (max-width:780px){
+ .hero-actions.hero-actions-v26{display:flex;flex-direction:row;flex-wrap:wrap;align-items:stretch;}
+ .hero-actions.hero-actions-v26 .button{width:auto;flex:0 1 auto;}
+}
+@media (max-width:520px){
+ .hero-actions.hero-actions-v26{display:grid;grid-template-columns:1fr;gap:9px;}
+ .hero-actions.hero-actions-v26 .button{width:100%;}
+}
