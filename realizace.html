@@ -40,16 +40,22 @@
     .project-panel[hidden]{display:none}
     .znojmo-stage{padding-top:2px}
     .znojmo-photo-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:start}
-    .znojmo-photo-grid .project-photo img{width:100%;height:310px;object-fit:contain;background:#eef1f3}
+    .znojmo-photo-frame{position:relative;display:block;width:100%;overflow:hidden;border-radius:16px;line-height:0}
+    .znojmo-photo-frame img{display:block;width:100%;height:auto;object-fit:contain;border-radius:16px;background:transparent}
+    .znojmo-photo-frame::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:110px;height:19px;pointer-events:none;background:url('assets/realizace/dvouletky/znacka.png') center / 110px auto no-repeat}
     .znojmo-photo-grid .project-photo figcaption{min-height:0;font-weight:600}
     .photo-lightbox.brand-baked .lightbox-brand{display:none}
+    .photo-lightbox.znojmo-photo-active .lightbox-brand,.photo-lightbox.dvouletky-photo-active .lightbox-brand{box-sizing:border-box;position:absolute;left:50%;bottom:20px;transform:translateX(-50%);width:clamp(220px,20vw,300px);height:auto;aspect-ratio:765/131;display:block;white-space:nowrap;background:url('assets/realizace/dvouletky/znacka.png') center / contain no-repeat}
+    .photo-lightbox.znojmo-photo-active .lightbox-brand > span,.photo-lightbox.dvouletky-photo-active .lightbox-brand > span{display:none}
     .portfolio-project-tabs{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}
-    .dvouletky-photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:640px;margin:0 auto}
+    .dvouletky-photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:none;margin:0}
     .dvouletky-photo-frame{position:relative;display:block;cursor:zoom-in}
-    .dvouletky-photo-grid .project-photo img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:#eef1f3}
+    .dvouletky-photo-grid .project-photo img{width:100%;height:265px;object-fit:cover;background:#eef1f3}
     .dvouletky-photo-frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:url('assets/realizace/dvouletky/znacka.png') center / 110px auto no-repeat}
-    .dvouletky-photo-grid .project-photo figcaption{min-height:0;font-weight:600}
-    @media(max-width:640px){.dvouletky-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dvouletky-photo-frame::after{background-size:min(75px,70%) auto}.portfolio-project-tabs{grid-template-columns:1fr}}
+    .dvouletky-stage .work-block-head{min-height:94px}
+    .dvouletky-photo-grid .project-photo figcaption{min-height:64px;font-weight:600;line-height:1.35;color:#535d66}
+    @media(max-width:1100px){.dvouletky-photo-grid .project-photo img{height:240px}}
+    @media(max-width:640px){.dvouletky-photo-grid{gap:10px}.dvouletky-photo-grid .project-photo img{height:175px}.dvouletky-photo-grid .project-photo figcaption{min-height:86px}.dvouletky-photo-frame::after{background-size:min(75px,70%) auto}.photo-lightbox.dvouletky-photo-active .lightbox-brand{bottom:10px;width:220px}.portfolio-project-tabs{grid-template-columns:1fr}}
     @media (max-width:1100px){
       .grid-seven{grid-template-columns:repeat(4,minmax(0,1fr))}
       .grid-four{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -63,7 +69,6 @@
       .grid-seven,.grid-four{grid-template-columns:repeat(3,minmax(0,1fr))}
       .grid-two{grid-template-columns:repeat(2,minmax(0,1fr))}
       .znojmo-photo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-      .znojmo-photo-grid .project-photo img{height:400px}
       .project-photo img,.grid-seven .project-photo img,.grid-four .project-photo img{height:205px}
       .grid-two .project-photo img{height:240px}
     }
@@ -77,17 +82,15 @@
       .project-photo img,.grid-seven .project-photo img,.grid-four .project-photo img,.grid-two .project-photo img{height:175px;border-radius:12px}
       .project-photo figcaption{font-size:.84rem;min-height:34px;padding-top:6px}
       .znojmo-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-      .znojmo-photo-grid .project-photo img{height:250px}
     }
 
-    /* Znojmo – separate second stage, two complete uncropped photographs. */
+    /* Znojmo photo frames preserve the full image and use one fixed watermark. */
     .znojmo-stage + .znojmo-stage{margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
-    .znojmo-stage-grid-two{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;align-items:flex-start}
-    .znojmo-stage-grid-two .project-photo{flex:0 0 calc((100% - 48px)/5)}
-    .znojmo-stage-grid-two .project-photo img{width:100%;height:310px;object-fit:contain;background:#eef1f3}
+    .znojmo-stage-grid-two{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}
     .znojmo-stage-grid-two .project-photo figcaption{min-height:0;font-weight:600;overflow-wrap:anywhere}
-    @media(max-width:900px){.znojmo-stage-grid-two .project-photo{flex-basis:calc((100% - 24px)/3)}.znojmo-stage-grid-two .project-photo img{height:400px}}
-    @media(max-width:640px){.znojmo-stage-grid-two{gap:10px}.znojmo-stage-grid-two .project-photo{flex-basis:calc((100% - 10px)/2)}.znojmo-stage-grid-two .project-photo img{height:250px}.znojmo-stage + .znojmo-stage{margin-top:22px;padding-top:18px}}
+    @media(max-width:1100px){.znojmo-stage-grid-two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:640px){.znojmo-stage-grid-two{gap:10px}.znojmo-photo-frame::after{width:110px;height:19px;background-size:min(75px,70%) auto}.znojmo-stage + .znojmo-stage{margin-top:22px;padding-top:18px}.photo-lightbox.znojmo-photo-active .lightbox-brand{bottom:10px;width:220px}}
+    .znojmo-photo-grid .znojmo-photo-frame img,.znojmo-stage-grid-two .znojmo-photo-frame img{height:auto;object-fit:contain}
   </style>
 </head>
 <body>
@@ -179,13 +182,22 @@
         <div><span class="eyebrow dark">Praha 10 · Dvouletky · Solidarita</span><h2>Nová fasáda a dokončovací stavební práce</h2></div>
         <p>Dokončení částečně provedené rekonstrukce řadového rodinného domu na adrese Dvouletky 2878/459, 100 00 Praha 10. Práce zahrnují postupné dokončování tří podlaží od horního nadzemního podlaží v koordinaci s instalatérskými a elektromontážními pracemi a provedení fasády na vnější stěně domu.<br><br><strong>Termín realizace:</strong> 09/2026 – 12/2026 (předpokládané dokončení).</p>
       </div>
-      <section class="work-block">
-        <div class="work-block-head"><span>01</span><div><h3>Fasádnické práce</h3><p>Výchozí stav fasády před provedením strukturované úpravy a následný průběh realizace nové fasády s vlnitým reliéfem.</p></div></div>
-        <div class="dvouletky-photo-grid" aria-label="Fotodokumentace fasády v ulici Dvouletky">
-          <figure class="project-photo"><div class="dvouletky-photo-frame"><img src="assets/realizace/dvouletky/01-fasada-pred-strukturovanou-upravou-preview.webp" data-full="assets/realizace/dvouletky/01-fasada-pred-strukturovanou-upravou.webp" data-brand-baked="true" alt="Fasáda před provedením strukturované úpravy – dva pohledy" loading="eager" decoding="async"></div><figcaption>Fasáda před provedením strukturované úpravy – dva pohledy</figcaption></figure>
-          <figure class="project-photo"><div class="dvouletky-photo-frame"><img src="assets/realizace/dvouletky/02-strukturovana-fasada-prubeh-preview.webp" data-full="assets/realizace/dvouletky/02-strukturovana-fasada-prubeh.webp" data-brand-baked="true" alt="Průběh realizace – nová fasáda s vlnitým reliéfem" loading="eager" decoding="async"></div><figcaption>Průběh realizace – nová fasáda s vlnitým reliéfem</figcaption></figure>
-        </div>
-      </section>
+      <div class="work-block-row dvouletky-stage-row">
+        <section class="work-block dvouletky-stage">
+          <div class="work-block-head"><span>01</span><div><h3>Oprava a zateplení fasády</h3><p>Původní stav domu a průběh zateplení před finální povrchovou úpravou.</p></div></div>
+          <div class="dvouletky-photo-grid" aria-label="Původní stav a průběh opravy fasády">
+            <figure class="project-photo"><div class="dvouletky-photo-frame"><img src="assets/realizace/dvouletky/01-fasada-pred-strukturovanou-upravou-preview-clean.png" data-full="assets/realizace/dvouletky/01-fasada-pred-strukturovanou-upravou-clean.png" alt="Původní stav fasády před opravou a zateplením" loading="eager" decoding="async"></div><figcaption>Výchozí stav fasády před zahájením oprav a zateplení.</figcaption></figure>
+            <figure class="project-photo"><div class="dvouletky-photo-frame"><img src="assets/realizace/dvouletky/02-strukturovana-fasada-prubeh-preview-clean.png" data-full="assets/realizace/dvouletky/02-strukturovana-fasada-prubeh-clean.png" alt="Průběh opravy a zateplení fasády" loading="eager" decoding="async"></div><figcaption>Průběh opravy a zateplení obvodového pláště.</figcaption></figure>
+          </div>
+        </section>
+        <section class="work-block dvouletky-stage">
+          <div class="work-block-head"><span>02</span><div><h3>Průběh a dokončení fasády</h3><p>Pokračování prací a výsledná podoba fasády se strukturovaným povrchem a vlnitým reliéfem.</p></div></div>
+          <div class="dvouletky-photo-grid" aria-label="Průběh a dokončený vzhled fasády">
+            <figure class="project-photo"><div class="dvouletky-photo-frame"><img src="assets/realizace/dvouletky/03-fasada-cista.png" alt="Průběh realizace opravy a zateplení fasády" loading="lazy" decoding="async"></div><figcaption>Pokračování zateplovacích a fasádních prací.</figcaption></figure>
+            <figure class="project-photo"><div class="dvouletky-photo-frame"><img src="assets/realizace/dvouletky/04-vstup-cisty.png" alt="Dokončená fasáda se strukturovaným vlnitým reliéfem" loading="lazy" decoding="async"></div><figcaption>Dokončená fasáda se strukturovanou povrchovou úpravou a vlnitým reliéfem.</figcaption></figure>
+          </div>
+        </section>
+      </div>
     </section>
 
     <section class="project-panel" id="project-znojmo" data-project-panel="znojmo" role="tabpanel" hidden>
@@ -203,11 +215,11 @@
           <div><h3>Počáteční fáze rekonstrukce</h3><p>Výchozí stav a první přípravné práce před hlavními rekonstrukčními zásahy.</p></div>
         </div>
         <div class="znojmo-photo-grid" aria-label="Počáteční fáze rekonstrukce objektu ve Znojmě">
-          <figure class="project-photo"><img src="assets/realizace/znojmo/01-kovove-pricky-u-oken.webp" alt="Montáž kovových příček u oken – průběh prací" loading="eager" decoding="async" data-brand-baked="true"><figcaption>Montáž kovových příček u oken – průběh prací</figcaption></figure>
-          <figure class="project-photo"><img src="assets/realizace/znojmo/02-detail-profilu.webp" alt="Konstrukce příček – detail kovových profilů" loading="eager" decoding="async" data-brand-baked="true"><figcaption>Konstrukce příček – detail kovových profilů</figcaption></figure>
-          <figure class="project-photo"><img src="assets/realizace/znojmo/03-priprava-dispozice.webp" alt="Příprava nové dispozice bytových jednotek" loading="eager" decoding="async" data-brand-baked="true"><figcaption>Příprava nové dispozice bytových jednotek</figcaption></figure>
-          <figure class="project-photo"><img src="assets/realizace/znojmo/04-konstrukce-pricek.webp" alt="Kovová konstrukce příček – průběh realizace" loading="lazy" decoding="async" data-brand-baked="true"><figcaption>Kovová konstrukce příček – průběh realizace</figcaption></figure>
-          <figure class="project-photo"><img src="assets/realizace/znojmo/05-priprava-sten.webp" alt="Příprava stěn pro další stavební úpravy" loading="lazy" decoding="async" data-brand-baked="true"><figcaption>Příprava stěn pro další stavební úpravy</figcaption></figure>
+          <figure class="project-photo"><div class="znojmo-photo-frame"><img src="assets/realizace/znojmo/01-kovove-pricky-u-oken-clean.png" alt="Montáž kovových příček u oken – průběh prací" loading="eager" decoding="async"></div><figcaption>Montáž kovových příček u oken – průběh prací</figcaption></figure>
+          <figure class="project-photo"><div class="znojmo-photo-frame"><img src="assets/realizace/znojmo/02-detail-profilu-frame.png" alt="Konstrukce příček – detail kovových profilů" loading="eager" decoding="async"></div><figcaption>Konstrukce příček – detail kovových profilů</figcaption></figure>
+          <figure class="project-photo"><div class="znojmo-photo-frame"><img src="assets/realizace/znojmo/03-priprava-dispozice-clean.png" alt="Příprava nové dispozice bytových jednotek" loading="eager" decoding="async"></div><figcaption>Příprava nové dispozice bytových jednotek</figcaption></figure>
+          <figure class="project-photo"><div class="znojmo-photo-frame"><img src="assets/realizace/znojmo/04-konstrukce-pricek-clean.png" alt="Kovová konstrukce příček – průběh realizace" loading="lazy" decoding="async"></div><figcaption>Kovová konstrukce příček – průběh realizace</figcaption></figure>
+          <figure class="project-photo"><div class="znojmo-photo-frame"><img src="assets/realizace/znojmo/05-priprava-sten-clean.png" alt="Příprava stěn pro další stavební úpravy" loading="lazy" decoding="async"></div><figcaption>Příprava stěn pro další stavební úpravy</figcaption></figure>
         </div>
       </section>
       <section class="work-block znojmo-stage">
@@ -216,8 +228,10 @@
           <div><h3>Montáž sádrokartonu a příprava vnitřních povrchů</h3><p>Navazující etapa rekonstrukce: opláštění příček a stropů sádrokartonem, úpravy stěn a příprava podlah pro další dokončovací práce.</p></div>
         </div>
         <div class="znojmo-stage-grid-two" aria-label="Montáž sádrokartonu a příprava vnitřních povrchů ve Znojmě">
-          <figure class="project-photo"><img src="assets/realizace/znojmo/06-montaz-sadrokartonu.webp" alt="Sádrokartonové příčky a strop – průběh montáže" loading="lazy" decoding="async" data-brand-baked="true"><figcaption>Sádrokartonové příčky a strop – průběh montáže</figcaption></figure>
-          <figure class="project-photo"><img src="assets/realizace/znojmo/07-uprava-sten-a-podlah.webp" alt="Úpravy stěn a příprava podlah – navazující etapa" loading="lazy" decoding="async" data-brand-baked="true"><figcaption>Úpravy stěn a příprava podlah – navazující etapa</figcaption></figure>
+          <figure class="project-photo"><div class="znojmo-photo-frame"><img src="assets/realizace/znojmo/06-montaz-sadrokartonu-clean.png" alt="Sádrokartonové příčky a strop – průběh montáže" loading="lazy" decoding="async"></div><figcaption>Sádrokartonové příčky a strop – průběh montáže</figcaption></figure>
+          <figure class="project-photo"><div class="znojmo-photo-frame"><img src="assets/realizace/znojmo/08-sadrokarton-frame.png" alt="Sádrokartonové příčky a strop – průběh montáže" loading="lazy" decoding="async"></div><figcaption>Sádrokartonové příčky a strop – průběh montáže</figcaption></figure>
+          <figure class="project-photo"><div class="znojmo-photo-frame"><img src="assets/realizace/znojmo/07-uprava-sten-a-podlah-clean.png" alt="Úpravy stěn a příprava podlah – navazující etapa" loading="lazy" decoding="async"></div><figcaption>Úpravy stěn a příprava podlah – navazující etapa</figcaption></figure>
+          <figure class="project-photo"><div class="znojmo-photo-frame"><img src="assets/realizace/znojmo/09-podlaha-frame.png" alt="Příprava podlah – navazující etapa" loading="lazy" decoding="async"></div><figcaption>Příprava podlah – navazující etapa</figcaption></figure>
         </div>
       </section>
     </section>
