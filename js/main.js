@@ -91,6 +91,8 @@ document.querySelectorAll('.realization-slider-wrap').forEach(function(wrap){
     img.src=items[current].getAttribute('data-full') || items[current].currentSrc || items[current].src;
     img.alt=items[current].alt || 'Zvětšená fotografie';
     box.classList.toggle('brand-baked',items[current].dataset.brandBaked==='true');
+    box.classList.toggle('znojmo-photo-active',Boolean(items[current].closest('#project-znojmo')));
+    box.classList.toggle('dvouletky-photo-active',Boolean(items[current].closest('#project-dvouletky')));
     if(img.complete) fitPhoto();
     box.classList.add('open');
     box.setAttribute('aria-hidden','false');
