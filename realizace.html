@@ -53,9 +53,13 @@
     .dvouletky-photo-grid .project-photo img{width:100%;height:265px;object-fit:cover;background:#eef1f3}
     .dvouletky-photo-frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:url('assets/realizace/dvouletky/znacka.png') center / 110px auto no-repeat}
     .dvouletky-stage .work-block-head{min-height:94px}
+    .dvouletky-internal-stage{margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}
+    .dvouletky-internal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(100%,680px);margin:0 auto}
+    .dvouletky-internal-grid .project-photo img{width:100%;height:auto;object-fit:contain;background:transparent}
+    .dvouletky-internal-grid .project-photo figcaption{min-height:0;font-weight:600;line-height:1.35;color:#535d66}
     .dvouletky-photo-grid .project-photo figcaption{min-height:64px;font-weight:600;line-height:1.35;color:#535d66}
     @media(max-width:1100px){.dvouletky-photo-grid .project-photo img{height:240px}}
-    @media(max-width:640px){.dvouletky-photo-grid{gap:10px}.dvouletky-photo-grid .project-photo img{height:175px}.dvouletky-photo-grid .project-photo figcaption{min-height:86px}.dvouletky-photo-frame::after{background-size:min(75px,70%) auto}.photo-lightbox.dvouletky-photo-active .lightbox-brand{bottom:10px;width:220px}.portfolio-project-tabs{grid-template-columns:1fr}}
+    @media(max-width:640px){.dvouletky-photo-grid{gap:10px}.dvouletky-photo-grid .project-photo img{height:175px}.dvouletky-photo-grid .project-photo figcaption{min-height:86px}.dvouletky-internal-grid{gap:10px}.dvouletky-internal-grid .project-photo img{height:auto}.dvouletky-internal-grid .project-photo figcaption{font-size:.84rem}.dvouletky-photo-frame::after{background-size:min(75px,70%) auto}.photo-lightbox.dvouletky-photo-active .lightbox-brand{bottom:10px;width:220px}.portfolio-project-tabs{grid-template-columns:1fr}}
     @media (max-width:1100px){
       .grid-seven{grid-template-columns:repeat(4,minmax(0,1fr))}
       .grid-four{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -86,7 +90,7 @@
 
     /* Znojmo photo frames preserve the full image and use one fixed watermark. */
     .znojmo-stage + .znojmo-stage{margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
-    .znojmo-stage-grid-two{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}
+    .znojmo-stage-grid-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start;width:min(100%,640px);margin:0 auto}
     .znojmo-stage-grid-two .project-photo figcaption{min-height:0;font-weight:600;overflow-wrap:anywhere}
     @media(max-width:1100px){.znojmo-stage-grid-two{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:640px){.znojmo-stage-grid-two{gap:10px}.znojmo-photo-frame::after{width:110px;height:19px;background-size:min(75px,70%) auto}.znojmo-stage + .znojmo-stage{margin-top:22px;padding-top:18px}.photo-lightbox.znojmo-photo-active .lightbox-brand{bottom:10px;width:220px}}
@@ -198,6 +202,13 @@
           </div>
         </section>
       </div>
+      <section class="work-block dvouletky-stage dvouletky-internal-stage">
+        <div class="work-block-head"><span>03</span><div><h3>Vnitřní práce a příprava podlah</h3><p>Montáž sádrokartonových konstrukcí a opláštění v interiéru, příprava podlahového podkladu pro pokládku navazujících vrstev.</p></div></div>
+        <div class="dvouletky-internal-grid" aria-label="Vnitřní práce v objektu Dvouletky">
+          <figure class="project-photo"><div class="dvouletky-photo-frame"><img src="assets/realizace/dvouletky/05-montaz-sadrokartonu.png" alt="Montáž sádrokartonových konstrukcí v interiéru" loading="lazy" decoding="async"></div><figcaption>Montáž sádrokartonových konstrukcí a opláštění vnitřních stěn.</figcaption></figure>
+          <figure class="project-photo"><div class="dvouletky-photo-frame"><img src="assets/realizace/dvouletky/06-priprava-podlahy.png" alt="Příprava podlahového podkladu pro další vrstvy" loading="lazy" decoding="async"></div><figcaption>Příprava podlahového podkladu pro pokládku navazujících vrstev.</figcaption></figure>
+        </div>
+      </section>
     </section>
 
     <section class="project-panel" id="project-znojmo" data-project-panel="znojmo" role="tabpanel" hidden>
@@ -229,9 +240,7 @@
         </div>
         <div class="znojmo-stage-grid-two" aria-label="Montáž sádrokartonu a příprava vnitřních povrchů ve Znojmě">
           <figure class="project-photo"><div class="znojmo-photo-frame"><img src="assets/realizace/znojmo/06-montaz-sadrokartonu-clean.png" alt="Sádrokartonové příčky a strop – průběh montáže" loading="lazy" decoding="async"></div><figcaption>Sádrokartonové příčky a strop – průběh montáže</figcaption></figure>
-          <figure class="project-photo"><div class="znojmo-photo-frame"><img src="assets/realizace/znojmo/08-sadrokarton-frame.png" alt="Sádrokartonové příčky a strop – průběh montáže" loading="lazy" decoding="async"></div><figcaption>Sádrokartonové příčky a strop – průběh montáže</figcaption></figure>
           <figure class="project-photo"><div class="znojmo-photo-frame"><img src="assets/realizace/znojmo/07-uprava-sten-a-podlah-clean.png" alt="Úpravy stěn a příprava podlah – navazující etapa" loading="lazy" decoding="async"></div><figcaption>Úpravy stěn a příprava podlah – navazující etapa</figcaption></figure>
-          <figure class="project-photo"><div class="znojmo-photo-frame"><img src="assets/realizace/znojmo/09-podlaha-frame.png" alt="Příprava podlah – navazující etapa" loading="lazy" decoding="async"></div><figcaption>Příprava podlah – navazující etapa</figcaption></figure>
         </div>
       </section>
     </section>
